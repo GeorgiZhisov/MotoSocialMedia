@@ -21,9 +21,9 @@
   </ItemGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\src\MotoGrid.Services\MotoGrid.Services.csproj" />
-    <ProjectReference Include="..\..\src\MotoGrid.Data\MotoGrid.Data.csproj" />
-    <ProjectReference Include="..\..\src\MotoGrid.Common\MotoGrid.Common.csproj" />
+    <ProjectReference Include="..\..\MotoGrid.Services\MotoGrid.Services.csproj" />
+    <ProjectReference Include="..\..\MotoGrid.Data\MotoGrid.Data.csproj" />
+    <ProjectReference Include="..\..\MotoGrid.Common\MotoGrid.Common.csproj" />
   </ItemGroup>
 
 </Project>

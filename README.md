@@ -30,11 +30,10 @@
 
 ```
 MotoGrid.slnx
-├── src
-│   ├── MotoGrid.Web        – MVC приложение: контролери, изгледи, конфигурация
-│   ├── MotoGrid.Services   – бизнес логика (услуги), напр. съхранение на файлове
-│   ├── MotoGrid.Data       – ApplicationDbContext, ентитита, конфигурации, миграции, seed данни
-│   └── MotoGrid.Common     – общи константи (роли, ограничения за валидация)
+├── MotoGrid.Web            – MVC приложение: контролери, изгледи, конфигурация
+├── MotoGrid.Services       – бизнес логика (услуги), напр. съхранение на файлове
+├── MotoGrid.Data           – ApplicationDbContext, ентитита, конфигурации, миграции, seed данни
+├── MotoGrid.Common         – общи константи (роли, ограничения за валидация)
 ├── tests
 │   └── MotoGrid.Tests      – unit тестове
 └── docs                    – документация и описание на базата данни
@@ -56,7 +55,7 @@ MotoGrid.slnx
 2. Настройте връзката към базата данни чрез **User Secrets** (вижте „Необходими настройки“).
 3. Стартирайте проекта `MotoGrid.Web` (F5 във Visual Studio или):
    ```bash
-   dotnet run --project src/MotoGrid.Web
+   dotnet run --project MotoGrid.Web
    ```
    При стартиране базата данни се създава автоматично от миграциите и се попълват началните данни (роли и категории на обявите).
 
@@ -65,7 +64,7 @@ MotoGrid.slnx
 Паролите и връзката към базата данни **не се пазят** в `appsettings.json`, а в User Secrets. По подразбиране се използва LocalDB. За SQL Server Express изпълнете от папката на решението:
 
 ```bash
-dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=.\SQLEXPRESS;Database=MotoGrid;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true" --project src/MotoGrid.Web
+dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=.\SQLEXPRESS;Database=MotoGrid;Trusted_Connection=True;TrustServerCertificate=True;MultipleActiveResultSets=true" --project MotoGrid.Web
 ```
 
 Във Visual Studio: десен бутон върху `MotoGrid.Web` → **Manage User Secrets**.
@@ -73,8 +72,8 @@ dotnet user-secrets set "ConnectionStrings:DefaultConnection" "Server=.\SQLEXPRE
 По желание може да се създаде и първият администратор:
 
 ```bash
-dotnet user-secrets set "Seed:AdminEmail" "admin@motogrid.local" --project src/MotoGrid.Web
-dotnet user-secrets set "Seed:AdminPassword" "<вашата парола>" --project src/MotoGrid.Web
+dotnet user-secrets set "Seed:AdminEmail" "admin@motogrid.local" --project MotoGrid.Web
+dotnet user-secrets set "Seed:AdminPassword" "<вашата парола>" --project MotoGrid.Web
 ```
 
 ## База данни
