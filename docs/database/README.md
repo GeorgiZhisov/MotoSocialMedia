@@ -1,7 +1,7 @@
 # База данни на MotoGrid
 
 Базата данни е MS SQL Server. Схемата се създава от EF Core миграциите в
-`src/MotoGrid.Data/Migrations`. Генерираният SQL скрипт е в [`schema.sql`](schema.sql).
+`src/MotoGrid.Data/Migrations`.
 
 Освен таблиците по-долу има и стандартните таблици на ASP.NET Core Identity
 (`AspNetRoles`, `AspNetUserRoles`, `AspNetUserClaims` и др.).
