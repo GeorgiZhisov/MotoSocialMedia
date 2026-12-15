@@ -1,5 +1,8 @@
 using Microsoft.AspNetCore.Identity;
+using System.Text.Encodings.Web;
+using System.Text.Unicode;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.WebEncoders;
 using Microsoft.EntityFrameworkCore;
 using MotoGrid.Data;
 using MotoGrid.Data.Models;
@@ -41,6 +44,10 @@ builder.Services.AddControllersWithViews(options =>
     options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
 builder.Services.AddRazorPages();
 
+// Output Cyrillic text as it is instead of &#x...; codes (HTML special characters are still encoded)
+builder.Services.Configure<WebEncoderOptions>(options =>
+    options.TextEncoderSettings = new TextEncoderSettings(UnicodeRanges.All));
+
 var app = builder.Build();
 
 // ---------- HTTP pipeline ----------
@@ -53,6 +60,9 @@ else
     app.UseExceptionHandler("/Home/Error");
     app.UseHsts();
 }
+
+// Custom pages for 404, 403 and other status codes without a body
+app.UseStatusCodePagesWithReExecute("/Home/StatusCode/{0}");
 
 app.UseHttpsRedirection();
 app.UseRouting();
@@ -73,3 +83,6 @@ app.MapRazorPages()
 await app.MigrateAndSeedAsync();
 
 await app.RunAsync();
+
+/// <summary>Makes the Program class visible to the integration tests (WebApplicationFactory).</summary>
+public partial class Program;

@@ -1,0 +1,16 @@
+@model int
+@{
+    ViewData["Title"] = "Грешка " + Model;
+    var message = Model switch
+    {
+        403 => "Нямате права за достъп до тази страница.",
+        400 => "Заявката е невалидна.",
+        _ => "Заявката не може да бъде обработена.",
+    };
+}
+
+<div class="text-center py-5">
+    <div class="display-1 fw-bold text-warning">@Model</div>
+    <h1 class="h3 mb-3">@message</h1>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-primary mt-3">Към началото</a>
+</div>
