@@ -1,0 +1,53 @@
+@using MotoGrid.Web.Infrastructure
+@model MotoGrid.Services.Users.Models.ProfileViewModel
+@{
+    ViewData["Title"] = Model.DisplayName;
+    var isOwn = User.Identity?.IsAuthenticated == true && User.GetUserId() == Model.Id;
+}
+
+<div class="d-flex flex-column flex-md-row align-items-center gap-4 mb-5">
+    <img src="@(Model.AvatarUrl ?? Url.Content("~/img/avatar-placeholder.svg"))" alt="@Model.DisplayName"
+         class="rounded-circle object-fit-cover shadow-sm" width="140" height="140" />
+    <div class="flex-grow-1 text-center text-md-start">
+        <h1 class="h2 mb-1">@Model.DisplayName</h1>
+        <p class="text-muted mb-2">
+            @if (Model.City is not null)
+            {
+                <span>@Model.City · </span>
+            }
+            член от @Model.MemberSince.ToString("MMMM yyyy", new System.Globalization.CultureInfo("bg-BG"))
+        </p>
+        @if (Model.Bio is not null)
+        {
+            <p class="mb-0" style="white-space: pre-line">@Model.Bio</p>
+        }
+    </div>
+    @if (isOwn)
+    {
+        <a asp-action="Edit" class="btn btn-outline-primary">Редактирай профила</a>
+    }
+</div>
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h2 class="h4 mb-0">Гараж (@Model.Motorcycles.Count)</h2>
+    @if (isOwn)
+    {
+        <a asp-controller="Garage" asp-action="Add" class="btn btn-sm btn-primary">+ Добави мотоциклет</a>
+    }
+</div>
+
+@if (!Model.Motorcycles.Any())
+{
+    <p class="text-muted">Все още няма мотоциклети в гаража.</p>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        @foreach (var motorcycle in Model.Motorcycles)
+        {
+            <div class="col">
+                <partial name="~/Views/Garage/_MotorcycleCard.cshtml" model="motorcycle" />
+            </div>
+        }
+    </div>
+}

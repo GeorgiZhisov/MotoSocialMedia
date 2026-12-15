@@ -1,0 +1,39 @@
+@model MotoGrid.Services.Users.Models.ProfileFormModel
+@{
+    ViewData["Title"] = "Редактирай профила";
+}
+
+<h1 class="h2 mb-4">@ViewData["Title"]</h1>
+
+<form asp-action="Edit" method="post" enctype="multipart/form-data" class="col-lg-8">
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+    <input type="hidden" asp-for="AvatarUrl" />
+
+    <div class="mb-3">
+        <label asp-for="DisplayName" class="form-label"></label>
+        <input asp-for="DisplayName" class="form-control" />
+        <span asp-validation-for="DisplayName" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="City" class="form-label"></label>
+        <input asp-for="City" class="form-control" />
+        <span asp-validation-for="City" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Bio" class="form-label"></label>
+        <textarea asp-for="Bio" class="form-control" rows="4" placeholder="Какво караш, откога, любими маршрути..."></textarea>
+        <span asp-validation-for="Bio" class="text-danger small"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Avatar" class="form-label"></label>
+        <input asp-for="Avatar" type="file" class="form-control" accept="image/*" />
+        <span asp-validation-for="Avatar" class="text-danger small"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Запази</button>
+    <a asp-action="Index" class="btn btn-link">Отказ</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
