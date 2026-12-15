@@ -3,7 +3,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 using MotoGrid.Data;
 using MotoGrid.Data.Models;
-using MotoGrid.Services.Storage;
+using MotoGrid.Services;
 using MotoGrid.Web.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -33,12 +33,7 @@ builder.Services
     .AddEntityFrameworkStores<ApplicationDbContext>();
 
 // ---------- Application services ----------
-builder.Services.AddSingleton(new FileStorageOptions
-{
-    RootPath = Path.Combine(builder.Environment.WebRootPath, "uploads"),
-    RequestPath = "/uploads",
-});
-builder.Services.AddSingleton<IFileStorage, LocalFileStorage>();
+builder.Services.AddApplicationServices(builder.Environment.WebRootPath);
 
 // ---------- MVC ----------
 // Every POST request must carry a valid anti-forgery token (CSRF protection).
