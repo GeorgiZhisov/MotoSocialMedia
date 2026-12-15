@@ -1,0 +1,53 @@
+@using MotoGrid.Data.Models.Enums
+@model MotoGrid.Services.Motorcycles.Models.MotorcycleFormModel
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-6">
+        <label asp-for="Make" class="form-label"></label>
+        <input asp-for="Make" class="form-control" placeholder="напр. Honda" />
+        <span asp-validation-for="Make" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Model" class="form-label"></label>
+        <input asp-for="Model" class="form-control" placeholder="напр. CB500F" />
+        <span asp-validation-for="Model" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Year" class="form-label"></label>
+        <input asp-for="Year" class="form-control" type="number" />
+        <span asp-validation-for="Year" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="EngineCc" class="form-label"></label>
+        <input asp-for="EngineCc" class="form-control" type="number" />
+        <span asp-validation-for="EngineCc" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Category" class="form-label"></label>
+        <select asp-for="Category" class="form-select" asp-items="Html.GetEnumSelectList<MotorcycleCategory>()">
+            <option value="">-- изберете --</option>
+        </select>
+        <span asp-validation-for="Category" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Nickname" class="form-label"></label>
+        <input asp-for="Nickname" class="form-control" placeholder="по желание" />
+        <span asp-validation-for="Nickname" class="text-danger small"></span>
+    </div>
+    <div class="col-md-6">
+        <label asp-for="Image" class="form-label"></label>
+        <input asp-for="Image" class="form-control" type="file" accept="image/*" />
+        <span asp-validation-for="Image" class="text-danger small"></span>
+        @if (Model.ImageUrl is not null)
+        {
+            <div class="form-text">Сегашна снимка: <a href="@Model.ImageUrl" target="_blank">виж</a>. Качете нова, за да я смените.</div>
+        }
+    </div>
+    <div class="col-12">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="4" placeholder="Модификации, история, впечатления..."></textarea>
+        <span asp-validation-for="Description" class="text-danger small"></span>
+    </div>
+</div>

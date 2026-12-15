@@ -1,0 +1,19 @@
+@model MotoGrid.Services.Motorcycles.Models.MotorcycleFormModel
+@{
+    ViewData["Title"] = "Редактирай мотоциклет";
+}
+
+<h1 class="h2 mb-4">@ViewData["Title"]</h1>
+
+<form asp-action="Edit" asp-route-id="@ViewContext.RouteData.Values["id"]" method="post" enctype="multipart/form-data">
+    <input type="hidden" asp-for="ImageUrl" />
+    <partial name="_MotorcycleForm" model="Model" />
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Запази</button>
+        <a asp-action="Details" asp-route-id="@ViewContext.RouteData.Values["id"]" class="btn btn-link">Отказ</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

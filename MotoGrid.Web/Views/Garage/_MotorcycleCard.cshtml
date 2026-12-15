@@ -1,0 +1,19 @@
+@using MotoGrid.Web.Infrastructure
+@model MotoGrid.Services.Motorcycles.Models.MotorcycleViewModel
+
+<div class="card h-100 shadow-sm">
+    <img src="@(Model.ImageUrl ?? Url.Content("~/img/motorcycle-placeholder.svg"))" class="card-img-top object-fit-cover" style="height: 200px" alt="@Model.FullName" />
+    <div class="card-body">
+        <h5 class="card-title mb-1">@Model.FullName</h5>
+        @if (Model.Nickname is not null)
+        {
+            <p class="text-muted fst-italic mb-2">„@Model.Nickname“</p>
+        }
+        <p class="card-text small mb-0">
+            @Model.Year г. · @Model.EngineCc куб. см · @Model.Category.GetDisplayName()
+        </p>
+    </div>
+    <div class="card-footer bg-transparent border-0">
+        <a class="stretched-link" asp-controller="Garage" asp-action="Details" asp-route-id="@Model.Id">Виж</a>
+    </div>
+</div>

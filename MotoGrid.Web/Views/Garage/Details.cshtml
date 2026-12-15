@@ -1,0 +1,44 @@
+@using MotoGrid.Web.Infrastructure
+@model MotoGrid.Services.Motorcycles.Models.MotorcycleViewModel
+@{
+    ViewData["Title"] = Model.FullName;
+    var isOwner = User.Identity?.IsAuthenticated == true && User.GetUserId() == Model.OwnerId;
+}
+
+<div class="row g-4">
+    <div class="col-lg-7">
+        <img src="@(Model.ImageUrl ?? Url.Content("~/img/motorcycle-placeholder.svg"))" class="img-fluid rounded shadow-sm w-100" alt="@Model.FullName" />
+    </div>
+    <div class="col-lg-5">
+        <h1 class="h2">@Model.FullName</h1>
+        @if (Model.Nickname is not null)
+        {
+            <p class="text-muted fst-italic">„@Model.Nickname“</p>
+        }
+
+        <table class="table">
+            <tr><th scope="row">Година</th><td>@Model.Year</td></tr>
+            <tr><th scope="row">Кубатура</th><td>@Model.EngineCc куб. см</td></tr>
+            <tr><th scope="row">Категория</th><td>@Model.Category.GetDisplayName()</td></tr>
+            <tr>
+                <th scope="row">Собственик</th>
+                <td><a asp-controller="Profile" asp-action="Index" asp-route-id="@Model.OwnerId">@Model.OwnerName</a></td>
+            </tr>
+        </table>
+
+        @if (Model.Description is not null)
+        {
+            <p style="white-space: pre-line">@Model.Description</p>
+        }
+
+        @if (isOwner)
+        {
+            <div class="d-flex gap-2 mt-4">
+                <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-outline-primary">Редактирай</a>
+                <form asp-action="Delete" asp-route-id="@Model.Id" method="post" onsubmit="return confirm('Да премахна ли мотоциклета от гаража?');">
+                    <button type="submit" class="btn btn-outline-danger">Премахни</button>
+                </form>
+            </div>
+        }
+    </div>
+</div>

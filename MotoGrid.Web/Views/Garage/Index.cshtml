@@ -1,0 +1,28 @@
+@model IReadOnlyList<MotoGrid.Services.Motorcycles.Models.MotorcycleViewModel>
+@{
+    ViewData["Title"] = "Моят гараж";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <h1 class="h2 mb-0">@ViewData["Title"]</h1>
+    <a class="btn btn-primary" asp-action="Add">+ Добави мотоциклет</a>
+</div>
+
+@if (!Model.Any())
+{
+    <div class="text-center text-muted py-5">
+        <p class="lead">Гаражът ти е празен.</p>
+        <p>Добави първия си мотоциклет, за да го покажеш на общността.</p>
+    </div>
+}
+else
+{
+    <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-4">
+        @foreach (var motorcycle in Model)
+        {
+            <div class="col">
+                <partial name="_MotorcycleCard" model="motorcycle" />
+            </div>
+        }
+    </div>
+}
