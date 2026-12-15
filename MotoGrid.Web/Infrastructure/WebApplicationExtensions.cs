@@ -17,6 +17,14 @@ public static class WebApplicationExtensions
         var dbContext = services.GetRequiredService<ApplicationDbContext>();
         var logger = services.GetRequiredService<ILogger<ApplicationDbContextSeeder>>();
 
+        // Integration tests use an in-memory database that has no migrations
+        if (!dbContext.Database.IsRelational())
+        {
+            await dbContext.Database.EnsureCreatedAsync();
+            await new ApplicationDbContextSeeder().SeedAsync(dbContext, services);
+            return;
+        }
+
         if (!dbContext.Database.GetMigrations().Any())
         {
             logger.LogWarning("No migrations found. Run 'Add-Migration InitialCreate' to create the database schema.");

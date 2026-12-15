@@ -9,6 +9,7 @@
 
   <ItemGroup>
     <PackageReference Include="coverlet.collector" Version="6.0.4" />
+    <PackageReference Include="Microsoft.AspNetCore.Mvc.Testing" Version="10.0.16" />
     <PackageReference Include="Microsoft.EntityFrameworkCore.InMemory" Version="10.0.16" />
     <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.14.1" />
     <PackageReference Include="Moq" Version="4.20.72" />
@@ -24,6 +25,7 @@
     <ProjectReference Include="..\..\MotoGrid.Services\MotoGrid.Services.csproj" />
     <ProjectReference Include="..\..\MotoGrid.Data\MotoGrid.Data.csproj" />
     <ProjectReference Include="..\..\MotoGrid.Common\MotoGrid.Common.csproj" />
+    <ProjectReference Include="..\..\MotoGrid.Web\MotoGrid.Web.csproj" />
   </ItemGroup>
 
 </Project>
