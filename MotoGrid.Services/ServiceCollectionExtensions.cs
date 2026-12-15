@@ -1,4 +1,5 @@
 using Microsoft.Extensions.DependencyInjection;
+using MotoGrid.Services.Motorcycles;
 using MotoGrid.Services.Storage;
 
 namespace MotoGrid.Services;
@@ -16,6 +17,8 @@ public static class ServiceCollectionExtensions
             RequestPath = "/uploads",
         });
         services.AddSingleton<IFileStorage, LocalFileStorage>();
+
+        services.AddScoped<IMotorcycleService, MotorcycleService>();
 
         return services;
     }
