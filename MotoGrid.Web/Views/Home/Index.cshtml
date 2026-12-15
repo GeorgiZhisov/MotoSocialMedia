@@ -2,7 +2,42 @@
     ViewData["Title"] = "Начало";
 }
 
-<div class="text-center">
-    <h1 class="display-4">MotoGrid</h1>
-    <p class="lead">Социална мрежа и онлайн пазар за мотоциклетисти.</p>
-</div>
+<section class="text-center py-5">
+    <h1 class="display-4 fw-bold">MotoGrid</h1>
+    <p class="lead text-muted mb-4">Социална мрежа и онлайн пазар за мотоциклетисти.</p>
+
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <a asp-controller="Garage" asp-action="Index" class="btn btn-primary btn-lg me-2">Моят гараж</a>
+        <a asp-controller="Profile" asp-action="Index" class="btn btn-outline-secondary btn-lg">Моят профил</a>
+    }
+    else
+    {
+        <a asp-area="Identity" asp-page="/Account/Register" class="btn btn-primary btn-lg me-2">Регистрация</a>
+        <a asp-area="Identity" asp-page="/Account/Login" class="btn btn-outline-secondary btn-lg">Вход</a>
+    }
+</section>
+
+<section class="row g-4 text-center pb-4">
+    <div class="col-md-4">
+        <div class="p-4 border rounded h-100">
+            <div class="fs-1">🏍️</div>
+            <h2 class="h5">Гараж</h2>
+            <p class="text-muted mb-0">Покажи мотоциклетите си – марка, модел, кубатура, снимки и модификации.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-4 border rounded h-100">
+            <div class="fs-1">💬</div>
+            <h2 class="h5">Общност</h2>
+            <p class="text-muted mb-0">Публикации, групи, събития и маршрути от мотоциклетисти за мотоциклетисти.</p>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="p-4 border rounded h-100">
+            <div class="fs-1">🛒</div>
+            <h2 class="h5">Пазар</h2>
+            <p class="text-muted mb-0">Обяви за мотоциклети, части и екипировка с търсене по кубатура, пробег и цена.</p>
+        </div>
+    </div>
+</section>
