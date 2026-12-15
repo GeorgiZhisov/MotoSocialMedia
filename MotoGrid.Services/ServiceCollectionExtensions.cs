@@ -1,6 +1,7 @@
 using Microsoft.Extensions.DependencyInjection;
 using MotoGrid.Services.Motorcycles;
 using MotoGrid.Services.Storage;
+using MotoGrid.Services.Users;
 
 namespace MotoGrid.Services;
 
@@ -19,6 +20,7 @@ public static class ServiceCollectionExtensions
         services.AddSingleton<IFileStorage, LocalFileStorage>();
 
         services.AddScoped<IMotorcycleService, MotorcycleService>();
+        services.AddScoped<IUserService, UserService>();
 
         return services;
     }
