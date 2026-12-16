@@ -1,0 +1,48 @@
+@model MotoGrid.Services.Posts.Models.PostFormModel
+@{
+    ViewData["Title"] = "Нова публикация";
+    var garage = (SelectList)ViewBag.Motorcycles;
+}
+
+<div class="row justify-content-center">
+    <div class="col-lg-8">
+        <h1 class="h2 mb-4">@ViewData["Title"]</h1>
+
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            <div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+            <div class="mb-3">
+                <label asp-for="Content" class="form-label"></label>
+                <textarea asp-for="Content" class="form-control" rows="5"
+                          placeholder="Разкажи за разходката, ремонта или новата част..."></textarea>
+                <span asp-validation-for="Content" class="text-danger small"></span>
+            </div>
+            <div class="row g-3 mb-3">
+                <div class="col-md-6">
+                    <label asp-for="Location" class="form-label"></label>
+                    <input asp-for="Location" class="form-control" placeholder="напр. Витоша" />
+                    <span asp-validation-for="Location" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="MotorcycleId" class="form-label"></label>
+                    <select asp-for="MotorcycleId" class="form-select" asp-items="garage">
+                        <option value="">-- без мотоциклет --</option>
+                    </select>
+                </div>
+            </div>
+            <div class="mb-4">
+                <label asp-for="Files" class="form-label"></label>
+                <input asp-for="Files" type="file" class="form-control" multiple accept="image/*,video/mp4,video/webm" />
+                <div class="form-text">До @MotoGrid.Services.Posts.Models.PostFormModel.MaxFiles файла – снимки или видеа.</div>
+                <span asp-validation-for="Files" class="text-danger small"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Публикувай</button>
+            <a asp-action="Index" class="btn btn-link">Отказ</a>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

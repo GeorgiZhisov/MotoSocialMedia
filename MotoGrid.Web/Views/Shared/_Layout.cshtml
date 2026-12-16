@@ -26,6 +26,15 @@
                         @if (User.Identity?.IsAuthenticated == true)
                         {
                             <li class="nav-item">
+                                <a class="nav-link text-dark" asp-area="" asp-controller="Posts" asp-action="Index">Лента</a>
+                            </li>
+                        }
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Posts" asp-action="Explore">Разгледай</a>
+                        </li>
+                        @if (User.Identity?.IsAuthenticated == true)
+                        {
+                            <li class="nav-item">
                                 <a class="nav-link text-dark" asp-area="" asp-controller="Garage" asp-action="Index">Моят гараж</a>
                             </li>
                             <li class="nav-item">
@@ -44,6 +53,13 @@
             {
                 <div class="alert alert-success alert-dismissible fade show" role="alert">
                     @success
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Затвори"></button>
+                </div>
+            }
+            @if (TempData["Error"] is string error)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    @error
                     <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Затвори"></button>
                 </div>
             }

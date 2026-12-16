@@ -1,0 +1,81 @@
+@using MotoGrid.Data.Models.Enums
+@model MotoGrid.Services.Posts.Models.PostViewModel
+@{
+    var currentUserId = User.GetUserIdOrNull();
+    var canDelete = currentUserId == Model.AuthorId || User.CanModerate();
+    var returnUrl = Context.Request.Path + Context.Request.QueryString;
+}
+
+<article class="card shadow-sm mb-4" id="post-@Model.Id">
+    <div class="card-body pb-2">
+        <div class="d-flex align-items-center mb-3">
+            <img src="@(Model.AuthorAvatarUrl ?? Url.Content("~/img/avatar-placeholder.svg"))" alt=""
+                 class="rounded-circle object-fit-cover me-2" width="44" height="44" />
+            <div class="flex-grow-1">
+                <a class="fw-semibold text-decoration-none" asp-controller="Profile" asp-action="Index" asp-route-id="@Model.AuthorId">@Model.AuthorName</a>
+                <div class="small text-muted">
+                    <a class="text-muted text-decoration-none" asp-controller="Posts" asp-action="Details" asp-route-id="@Model.Id"
+                       title="@Model.CreatedOn.ToDisplayDate()">@Model.CreatedOn.ToRelativeTime()</a>
+                    @if (Model.Location is not null)
+                    {
+                        <span> · 📍 @Model.Location</span>
+                    }
+                    @if (Model.MotorcycleId is not null)
+                    {
+                        <span> · 🏍️ <a class="text-muted" asp-controller="Garage" asp-action="Details" asp-route-id="@Model.MotorcycleId">@Model.MotorcycleName</a></span>
+                    }
+                </div>
+            </div>
+            @if (canDelete)
+            {
+                <form asp-controller="Posts" asp-action="Delete" asp-route-id="@Model.Id" method="post"
+                      onsubmit="return confirm('Да изтрия ли публикацията?');">
+                    <button type="submit" class="btn btn-sm btn-link text-danger" title="Изтрий">Изтрий</button>
+                </form>
+            }
+        </div>
+
+        <p class="card-text" style="white-space: pre-line">@Model.Content</p>
+    </div>
+
+    @if (Model.Media.Any())
+    {
+        <div class="row g-1 px-3">
+            @foreach (var media in Model.Media)
+            {
+                <div class="@(Model.Media.Count == 1 ? "col-12" : "col-6")">
+                    @if (media.Type == MediaType.Video)
+                    {
+                        <video src="@media.Url" controls preload="metadata" class="w-100 rounded"></video>
+                    }
+                    else
+                    {
+                        <a href="@media.Url" target="_blank">
+                            <img src="@media.Url" alt="" loading="lazy" class="w-100 rounded object-fit-cover" style="max-height: 420px" />
+                        </a>
+                    }
+                </div>
+            }
+        </div>
+    }
+
+    <div class="card-body d-flex align-items-center gap-3 pt-2">
+        @if (currentUserId is not null)
+        {
+            <form asp-controller="Posts" asp-action="Like" asp-route-id="@Model.Id" asp-route-returnUrl="@returnUrl"
+                  method="post" class="js-like-form">
+                <button type="submit" class="btn btn-sm @(Model.IsLiked ? "btn-danger" : "btn-outline-danger")"
+                        aria-pressed="@(Model.IsLiked ? "true" : "false")">
+                    ❤ <span class="js-like-count">@Model.LikesCount</span>
+                </button>
+            </form>
+        }
+        else
+        {
+            <span class="text-muted small">❤ @Model.LikesCount</span>
+        }
+        <a class="btn btn-sm btn-outline-secondary" asp-controller="Posts" asp-action="Details" asp-route-id="@Model.Id" asp-fragment="comments">
+            💬 @Model.CommentsCount
+        </a>
+    </div>
+</article>

@@ -1,9 +1,23 @@
 namespace MotoGrid.Services.Common;
 
 /// <summary>
+/// Paging information without the items - used by the shared pagination view.
+/// </summary>
+public interface IPagedList
+{
+    int Page { get; }
+
+    int TotalPages { get; }
+
+    bool HasPrevious { get; }
+
+    bool HasNext { get; }
+}
+
+/// <summary>
 /// One page of results plus the information needed to show page links.
 /// </summary>
-public class PagedList<T>
+public class PagedList<T> : IPagedList
 {
     public PagedList(IReadOnlyList<T> items, int page, int pageSize, int totalCount)
     {

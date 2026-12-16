@@ -1,0 +1,8 @@
+@model MotoGrid.Services.Common.PagedList<MotoGrid.Services.Posts.Models.PostViewModel>
+
+@foreach (var post in Model.Items)
+{
+    <partial name="~/Views/Posts/_PostCard.cshtml" model="post" />
+}
+
+<partial name="_Pagination" model="Model" />

@@ -1,4 +1,5 @@
 using System.Security.Claims;
+using MotoGrid.Common.Constants;
 
 namespace MotoGrid.Web.Infrastructure;
 
@@ -8,4 +9,12 @@ public static class ClaimsPrincipalExtensions
     public static string GetUserId(this ClaimsPrincipal user) =>
         user.FindFirstValue(ClaimTypes.NameIdentifier)
         ?? throw new InvalidOperationException("The user is not logged in.");
+
+    /// <summary>Id of the logged-in user, or null for a guest.</summary>
+    public static string? GetUserIdOrNull(this ClaimsPrincipal user) =>
+        user.Identity?.IsAuthenticated == true ? user.FindFirstValue(ClaimTypes.NameIdentifier) : null;
+
+    /// <summary>True for moderators and administrators.</summary>
+    public static bool CanModerate(this ClaimsPrincipal user) =>
+        user.IsInRole(RoleConstants.Administrator) || user.IsInRole(RoleConstants.Moderator);
 }
