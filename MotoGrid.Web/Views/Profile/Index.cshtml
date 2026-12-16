@@ -1,8 +1,9 @@
-@using MotoGrid.Web.Infrastructure
 @model MotoGrid.Services.Users.Models.ProfileViewModel
 @{
     ViewData["Title"] = Model.DisplayName;
-    var isOwn = User.Identity?.IsAuthenticated == true && User.GetUserId() == Model.Id;
+    var currentUserId = User.GetUserIdOrNull();
+    var isOwn = currentUserId == Model.Id;
+    var posts = (MotoGrid.Services.Common.PagedList<MotoGrid.Services.Posts.Models.PostViewModel>)ViewBag.Posts;
 }
 
 <div class="d-flex flex-column flex-md-row align-items-center gap-4 mb-5">
@@ -17,6 +18,11 @@
             }
             член от @Model.MemberSince.ToString("MMMM yyyy", new System.Globalization.CultureInfo("bg-BG"))
         </p>
+        <p class="mb-2">
+            <strong>@ViewBag.Followers</strong> последователи ·
+            <strong>@ViewBag.Following</strong> следва ·
+            <strong>@posts.TotalCount</strong> публикации
+        </p>
         @if (Model.Bio is not null)
         {
             <p class="mb-0" style="white-space: pre-line">@Model.Bio</p>
@@ -25,6 +31,19 @@
     @if (isOwn)
     {
         <a asp-action="Edit" class="btn btn-outline-primary">Редактирай профила</a>
+    }
+    else if (currentUserId is not null)
+    {
+        <form asp-action="@(ViewBag.IsFollowing ? "Unfollow" : "Follow")" asp-route-id="@Model.Id" method="post">
+            @if (ViewBag.IsFollowing)
+            {
+                <button type="submit" class="btn btn-outline-secondary">Следваш ✓</button>
+            }
+            else
+            {
+                <button type="submit" class="btn btn-primary">Последвай</button>
+            }
+        </form>
     }
 </div>
 
@@ -49,5 +68,20 @@ else
                 <partial name="~/Views/Garage/_MotorcycleCard.cshtml" model="motorcycle" />
             </div>
         }
+    </div>
+}
+
+<h2 class="h4 mt-5 mb-3">Публикации</h2>
+
+@if (!posts.Items.Any())
+{
+    <p class="text-muted">Все още няма публикации.</p>
+}
+else
+{
+    <div class="row">
+        <div class="col-lg-8">
+            <partial name="~/Views/Posts/_PostList.cshtml" model="posts" />
+        </div>
     </div>
 }
