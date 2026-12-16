@@ -65,6 +65,10 @@ else
 app.UseStatusCodePagesWithReExecute("/Home/StatusCode/{0}");
 
 app.UseHttpsRedirection();
+
+// MapStaticAssets serves only the files known at build time,
+// UseStaticFiles also serves the files uploaded by users (wwwroot/uploads)
+app.UseStaticFiles();
 app.UseRouting();
 
 app.UseAuthentication();
