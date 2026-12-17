@@ -1,0 +1,19 @@
+@model MotoGrid.Services.Listings.Models.ListingFormModel
+@{
+    ViewData["Title"] = "Редактирай обявата";
+    var id = ViewContext.RouteData.Values["id"];
+}
+
+<h1 class="h2 mb-4">@ViewData["Title"]</h1>
+
+<form asp-action="Edit" asp-route-id="@id" method="post" enctype="multipart/form-data">
+    <partial name="_ListingForm" model="Model" />
+    <div class="mt-4">
+        <button type="submit" class="btn btn-primary">Запази</button>
+        <a asp-action="Details" asp-route-id="@id" class="btn btn-link">Отказ</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

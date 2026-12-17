@@ -1,0 +1,118 @@
+@using MotoGrid.Data.Models.Enums
+@using MotoGrid.Services.Listings.Models
+@model MotoGrid.Services.Common.PagedList<ListingCardViewModel>
+@{
+    ViewData["Title"] = "Пазар";
+    var search = (ListingSearchModel)ViewBag.Search;
+    var categories = (IReadOnlyList<ListingCategoryViewModel>)ViewBag.Categories;
+}
+
+<div class="d-flex flex-wrap justify-content-between align-items-center gap-2 mb-4">
+    <div>
+        <h1 class="h2 mb-0">@ViewData["Title"]</h1>
+        <p class="text-muted mb-0">Мотоциклети, части, екипировка и аксесоари</p>
+    </div>
+    @if (User.Identity?.IsAuthenticated == true)
+    {
+        <div class="d-flex gap-2">
+            <a asp-action="Mine" class="btn btn-outline-secondary">Моите обяви</a>
+            <a asp-action="Create" class="btn btn-primary">+ Нова обява</a>
+        </div>
+    }
+</div>
+
+<div class="row g-4">
+    <aside class="col-lg-3">
+        <form method="get" asp-action="Index" class="card card-body shadow-sm">
+            <div class="mb-3">
+                <label class="form-label" for="Query">Търсене</label>
+                <input class="form-control" id="Query" name="Query" value="@search.Query" placeholder="марка, модел, дума..." />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="CategoryId">Категория</label>
+                <select class="form-select" id="CategoryId" name="CategoryId">
+                    <option value="">Всички</option>
+                    @foreach (var category in categories)
+                    {
+                        <option value="@category.Id" selected="@(search.CategoryId == category.Id)">@category.Name</option>
+                    }
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Цена (€)</label>
+                <div class="input-group input-group-sm">
+                    <input class="form-control" name="MinPrice" type="number" min="0" value="@search.MinPrice" placeholder="от" aria-label="Цена от" />
+                    <input class="form-control" name="MaxPrice" type="number" min="0" value="@search.MaxPrice" placeholder="до" aria-label="Цена до" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Кубатура (куб. см)</label>
+                <div class="input-group input-group-sm">
+                    <input class="form-control" name="MinEngineCc" type="number" min="0" value="@search.MinEngineCc" placeholder="от" aria-label="Кубатура от" />
+                    <input class="form-control" name="MaxEngineCc" type="number" min="0" value="@search.MaxEngineCc" placeholder="до" aria-label="Кубатура до" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label">Година</label>
+                <div class="input-group input-group-sm">
+                    <input class="form-control" name="MinYear" type="number" value="@search.MinYear" placeholder="от" aria-label="Година от" />
+                    <input class="form-control" name="MaxYear" type="number" value="@search.MaxYear" placeholder="до" aria-label="Година до" />
+                </div>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="MaxMileageKm">Пробег до (км)</label>
+                <input class="form-control form-control-sm" id="MaxMileageKm" name="MaxMileageKm" type="number" min="0" value="@search.MaxMileageKm" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="MotorcycleCategory">Вид мотоциклет</label>
+                <select class="form-select form-select-sm" id="MotorcycleCategory" name="MotorcycleCategory"
+                        asp-items="Html.GetEnumSelectList<MotorcycleCategory>().Select(i => { i.Selected = i.Value == ((int?)search.MotorcycleCategory)?.ToString(); return i; })">
+                    <option value="">Всички</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="Condition">Състояние</label>
+                <select class="form-select form-select-sm" id="Condition" name="Condition"
+                        asp-items="Html.GetEnumSelectList<ListingCondition>().Select(i => { i.Selected = i.Value == ((int?)search.Condition)?.ToString(); return i; })">
+                    <option value="">Всички</option>
+                </select>
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="City">Град</label>
+                <input class="form-control form-control-sm" id="City" name="City" value="@search.City" />
+            </div>
+            <div class="mb-3">
+                <label class="form-label" for="Sort">Подреди по</label>
+                <select class="form-select form-select-sm" id="Sort" name="Sort"
+                        asp-items="Html.GetEnumSelectList<ListingSort>().Select(i => { i.Selected = i.Value == ((int)search.Sort).ToString(); return i; })">
+                </select>
+            </div>
+            <button type="submit" class="btn btn-primary w-100">Търси</button>
+            <a asp-action="Index" class="btn btn-link btn-sm w-100 mt-1">Изчисти филтрите</a>
+        </form>
+    </aside>
+
+    <section class="col-lg-9">
+        <p class="text-muted">Намерени обяви: <strong>@Model.TotalCount</strong></p>
+
+        @if (!Model.Items.Any())
+        {
+            <div class="text-center text-muted py-5">
+                <p class="lead">Няма обяви, които отговарят на търсенето.</p>
+                <p>Опитайте с по-малко филтри.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row row-cols-1 row-cols-sm-2 row-cols-xl-3 g-4">
+                @foreach (var listing in Model.Items)
+                {
+                    <div class="col">
+                        <partial name="_ListingCard" model="listing" />
+                    </div>
+                }
+            </div>
+            <partial name="_Pagination" model="Model" />
+        }
+    </section>
+</div>

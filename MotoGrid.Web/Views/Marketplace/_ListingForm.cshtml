@@ -1,0 +1,132 @@
+@using MotoGrid.Data.Models.Enums
+@using MotoGrid.Services.Listings.Models
+@model ListingFormModel
+@{
+    var categories = (IReadOnlyList<ListingCategoryViewModel>)ViewBag.Categories;
+}
+
+<div asp-validation-summary="ModelOnly" class="alert alert-danger" role="alert"></div>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <label asp-for="CategoryId" class="form-label"></label>
+        <select asp-for="CategoryId" class="form-select" id="CategoryId">
+            <option value="0">-- изберете --</option>
+            @foreach (var category in categories)
+            {
+                <option value="@category.Id" data-vehicle="@(category.IsVehicle ? "true" : "false")" selected="@(Model.CategoryId == category.Id)">@category.Name</option>
+            }
+        </select>
+        <span asp-validation-for="CategoryId" class="text-danger small"></span>
+    </div>
+    <div class="col-md-8">
+        <label asp-for="Title" class="form-label"></label>
+        <input asp-for="Title" class="form-control" placeholder="напр. Yamaha MT-07, 2019, първи собственик" />
+        <span asp-validation-for="Title" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Price" class="form-label"></label>
+        <input asp-for="Price" class="form-control" type="number" step="0.01" min="0" />
+        <span asp-validation-for="Price" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="Condition" class="form-label"></label>
+        <select asp-for="Condition" class="form-select" asp-items="Html.GetEnumSelectList<ListingCondition>()"></select>
+        <span asp-validation-for="Condition" class="text-danger small"></span>
+    </div>
+    <div class="col-md-4">
+        <label asp-for="City" class="form-label"></label>
+        <input asp-for="City" class="form-control" />
+        <span asp-validation-for="City" class="text-danger small"></span>
+    </div>
+</div>
+
+<fieldset id="vehicleFields" class="border rounded p-3 mt-4">
+    <legend class="float-none w-auto px-2 fs-6 mb-0">Характеристики на мотоциклета</legend>
+    <div class="row g-3">
+        <div class="col-md-4">
+            <label asp-for="Make" class="form-label"></label>
+            <input asp-for="Make" class="form-control" />
+            <span asp-validation-for="Make" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Model" class="form-label"></label>
+            <input asp-for="Model" class="form-control" />
+            <span asp-validation-for="Model" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="MotorcycleCategory" class="form-label"></label>
+            <select asp-for="MotorcycleCategory" class="form-select" asp-items="Html.GetEnumSelectList<MotorcycleCategory>()">
+                <option value="">-- изберете --</option>
+            </select>
+            <span asp-validation-for="MotorcycleCategory" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="Year" class="form-label"></label>
+            <input asp-for="Year" class="form-control" type="number" />
+            <span asp-validation-for="Year" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="MileageKm" class="form-label"></label>
+            <input asp-for="MileageKm" class="form-control" type="number" min="0" />
+            <span asp-validation-for="MileageKm" class="text-danger small"></span>
+        </div>
+        <div class="col-md-4">
+            <label asp-for="EngineCc" class="form-label"></label>
+            <input asp-for="EngineCc" class="form-control" type="number" min="0" />
+            <span asp-validation-for="EngineCc" class="text-danger small"></span>
+        </div>
+        <div class="col-12">
+            <label asp-for="Modifications" class="form-label"></label>
+            <textarea asp-for="Modifications" class="form-control" rows="2" placeholder="ауспух, слайдери, куфари..."></textarea>
+            <span asp-validation-for="Modifications" class="text-danger small"></span>
+        </div>
+    </div>
+</fieldset>
+
+<div class="mt-4">
+    <label asp-for="Description" class="form-label"></label>
+    <textarea asp-for="Description" class="form-control" rows="6" placeholder="Състояние, обслужване, причина за продажба..."></textarea>
+    <span asp-validation-for="Description" class="text-danger small"></span>
+</div>
+
+@if (Model.ExistingImages.Any())
+{
+    <div class="mt-4">
+        <div class="form-label">Сегашни снимки <span class="text-muted small">(отметнете тези, които да се премахнат)</span></div>
+        <div class="d-flex flex-wrap gap-3">
+            @foreach (var image in Model.ExistingImages)
+            {
+                <label class="text-center small">
+                    <img src="@image.Url" alt="" class="rounded object-fit-cover d-block mb-1" width="120" height="90" />
+                    <input type="checkbox" name="RemoveImageIds" value="@image.Id" class="form-check-input" /> премахни
+                    @if (image.IsCover)
+                    {
+                        <span class="badge text-bg-primary">корица</span>
+                    }
+                </label>
+            }
+        </div>
+    </div>
+}
+
+<div class="mt-4">
+    <label asp-for="Images" class="form-label"></label>
+    <input asp-for="Images" type="file" class="form-control" multiple accept="image/*" />
+    <div class="form-text">До @ListingFormModel.MaxImages снимки. Първата снимка е корица на обявата.</div>
+    <span asp-validation-for="Images" class="text-danger small"></span>
+</div>
+
+<script>
+    // Show the vehicle fields only for the "Motorcycles" category
+    (() => {
+        const select = document.getElementById('CategoryId');
+        const fields = document.getElementById('vehicleFields');
+        const update = () => {
+            const option = select.options[select.selectedIndex];
+            fields.hidden = !(option && option.dataset.vehicle === 'true');
+        };
+        select.addEventListener('change', update);
+        update();
+    })();
+</script>

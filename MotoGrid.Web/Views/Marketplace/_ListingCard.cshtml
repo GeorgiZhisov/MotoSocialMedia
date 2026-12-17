@@ -1,0 +1,39 @@
+@using MotoGrid.Data.Models.Enums
+@model MotoGrid.Services.Listings.Models.ListingCardViewModel
+
+<div class="card h-100 shadow-sm">
+    <div class="position-relative">
+        <img src="@(Model.CoverImageUrl ?? Url.Content("~/img/motorcycle-placeholder.svg"))" alt="@Model.Title"
+             class="card-img-top object-fit-cover" style="height: 190px" loading="lazy" />
+        @if (Model.Status != ListingStatus.Active)
+        {
+            <span class="position-absolute top-0 start-0 m-2 badge @(Model.Status == ListingStatus.Reserved ? "text-bg-warning" : "text-bg-secondary")">
+                @Model.Status.GetDisplayName()
+            </span>
+        }
+    </div>
+    <div class="card-body">
+        <div class="fs-5 fw-bold text-primary">@Model.Price.ToPrice()</div>
+        <h3 class="h6 card-title mb-1">@Model.Title</h3>
+        <p class="small text-muted mb-0">
+            @if (Model.Year is not null)
+            {
+                <span>@Model.Year г. · </span>
+            }
+            @if (Model.EngineCc is not null)
+            {
+                <span>@Model.EngineCc куб. см · </span>
+            }
+            @if (Model.MileageKm is not null)
+            {
+                <span>@Model.MileageKm.Value.ToGrouped() км · </span>
+            }
+            @Model.Condition.GetDisplayName()
+        </p>
+    </div>
+    <div class="card-footer bg-transparent small text-muted d-flex justify-content-between">
+        <span>📍 @Model.City</span>
+        <span>@Model.CategoryName</span>
+    </div>
+    <a asp-controller="Marketplace" asp-action="Details" asp-route-id="@Model.Id" class="stretched-link" aria-label="@Model.Title"></a>
+</div>
