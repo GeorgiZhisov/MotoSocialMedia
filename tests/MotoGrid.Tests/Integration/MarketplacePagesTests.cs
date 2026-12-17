@@ -31,7 +31,7 @@ public class MarketplacePagesTests : IClassFixture<MotoGridWebFactory>
     }
 
     [Fact]
-    public async Task CreateMotorcycleListing_ValidForm_IsPublished()
+    public async Task CreateMotorcycleListing_ValidFormWithoutImages_IsPublished()
     {
         var user = await this.factory.CreateUserAsync("new-seller");
         var client = this.factory.CreateClientFor(user);
@@ -53,7 +53,6 @@ public class MarketplacePagesTests : IClassFixture<MotoGridWebFactory>
             { new StringContent("18000"), "MileageKm" },
             { new StringContent("948"), "EngineCc" },
             { new StringContent(((int)MotorcycleCategory.Naked).ToString()), "MotorcycleCategory" },
-            { new ByteArrayContent([1, 2, 3]), "Images", "z900.jpg" },
         });
 
         Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);

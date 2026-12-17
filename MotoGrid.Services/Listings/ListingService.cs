@@ -310,7 +310,7 @@ public class ListingService : IListingService
         listing.CategoryId = model.CategoryId;
         listing.Title = model.Title.Trim();
         listing.Description = model.Description.Trim();
-        listing.Price = model.Price;
+        listing.Price = model.Price ?? throw new ArgumentException("The price is required.", nameof(model));
         listing.Condition = model.Condition;
         listing.City = model.City.Trim();
 

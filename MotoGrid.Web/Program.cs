@@ -33,7 +33,8 @@ builder.Services
         options.Lockout.MaxFailedAccessAttempts = 5;
     })
     .AddRoles<IdentityRole>()
-    .AddEntityFrameworkStores<ApplicationDbContext>();
+    .AddEntityFrameworkStores<ApplicationDbContext>()
+    .AddClaimsPrincipalFactory<ApplicationClaimsPrincipalFactory>();
 
 // ---------- Application services ----------
 builder.Services.AddApplicationServices(builder.Environment.WebRootPath);
@@ -41,7 +42,13 @@ builder.Services.AddApplicationServices(builder.Environment.WebRootPath);
 // ---------- MVC ----------
 // Every POST request must carry a valid anti-forgery token (CSRF protection).
 builder.Services.AddControllersWithViews(options =>
-    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute()));
+{
+    options.Filters.Add(new AutoValidateAntiforgeryTokenAttribute());
+
+    // Required fields are marked explicitly with [Required] and a Bulgarian message.
+    // Without this, every non-nullable property (e.g. the list of uploaded images) is required by default.
+    options.SuppressImplicitRequiredAttributeForNonNullableReferenceTypes = true;
+});
 builder.Services.AddRazorPages();
 
 // Output Cyrillic text as it is instead of &#x...; codes (HTML special characters are still encoded)

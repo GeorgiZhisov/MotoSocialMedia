@@ -30,10 +30,11 @@ public class ListingFormModel : IValidatableObject
     [Display(Name = "Описание")]
     public string Description { get; set; } = string.Empty;
 
-    [Range(typeof(decimal), MinPrice, MaxPrice, ErrorMessage = "Цената трябва да е между {1} и {2} €.",
+    [Required(ErrorMessage = "Въведете цена.")]
+    [Range(typeof(decimal), MinPrice, MaxPrice, ErrorMessage = "Цената трябва да е между 0,01 и 10 000 000 €.",
         ParseLimitsInInvariantCulture = true, ConvertValueInInvariantCulture = true)]
     [Display(Name = "Цена (€)")]
-    public decimal Price { get; set; }
+    public decimal? Price { get; set; }
 
     [EnumDataType(typeof(ListingCondition), ErrorMessage = "Изберете състояние.")]
     [Display(Name = "Състояние")]

@@ -21,6 +21,7 @@ public static class DateTimeExtensions
             < 1 => "току-що",
             < 60 => $"преди {(int)elapsed.TotalMinutes} мин.",
             < 60 * 24 => $"преди {(int)elapsed.TotalHours} ч.",
+            < 60 * 24 * 2 => "вчера",
             < 60 * 24 * 7 => $"преди {(int)elapsed.TotalDays} дни",
             _ => utc.ToDisplayDate(),
         };

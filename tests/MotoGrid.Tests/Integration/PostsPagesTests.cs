@@ -40,6 +40,22 @@ public class PostsPagesTests : IClassFixture<MotoGridWebFactory>
     }
 
     [Fact]
+    public async Task CreatePost_TextOnly_WithoutFiles_IsAllowed()
+    {
+        var user = await this.factory.CreateUserAsync("text-poster");
+        var client = this.factory.CreateClientFor(user);
+        var token = await GetTokenAsync(client, "/Posts/Create");
+
+        var response = await client.PostAsync("/Posts/Create", new MultipartFormDataContent
+        {
+            { new StringContent(token), "__RequestVerificationToken" },
+            { new StringContent("Само текст, без снимки."), "Content" },
+        });
+
+        Assert.Equal(HttpStatusCode.Redirect, response.StatusCode);
+    }
+
+    [Fact]
     public async Task LikePost_WithJsonRequest_ReturnsNewState()
     {
         var author = await this.factory.CreateUserAsync("liked-author");

@@ -14,6 +14,10 @@ public static class ClaimsPrincipalExtensions
     public static string? GetUserIdOrNull(this ClaimsPrincipal user) =>
         user.Identity?.IsAuthenticated == true ? user.FindFirstValue(ClaimTypes.NameIdentifier) : null;
 
+    /// <summary>The display name from the login cookie, or the user name if it is missing.</summary>
+    public static string GetDisplayName(this ClaimsPrincipal user) =>
+        user.FindFirstValue(ApplicationClaimsPrincipalFactory.DisplayNameClaim) ?? user.Identity?.Name ?? string.Empty;
+
     /// <summary>True for moderators and administrators.</summary>
     public static bool CanModerate(this ClaimsPrincipal user) =>
         user.IsInRole(RoleConstants.Administrator) || user.IsInRole(RoleConstants.Moderator);

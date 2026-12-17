@@ -1,5 +1,7 @@
 using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.AspNetCore.Mvc;
+using MotoGrid.Data.Models;
 using MotoGrid.Services.Follows;
 using MotoGrid.Services.Posts;
 using MotoGrid.Services.Users;
@@ -13,12 +15,14 @@ public class ProfileController : Controller
     private readonly IUserService users;
     private readonly IFollowService follows;
     private readonly IPostService posts;
+    private readonly SignInManager<ApplicationUser> signInManager;
 
-    public ProfileController(IUserService users, IFollowService follows, IPostService posts)
+    public ProfileController(IUserService users, IFollowService follows, IPostService posts, SignInManager<ApplicationUser> signInManager)
     {
         this.users = users;
         this.follows = follows;
         this.posts = posts;
+        this.signInManager = signInManager;
     }
 
     /// <summary>
@@ -95,6 +99,13 @@ public class ProfileController : Controller
         if (!updated)
         {
             return this.NotFound();
+        }
+
+        // The display name is stored in the login cookie, so the cookie is refreshed
+        var user = await this.signInManager.UserManager.GetUserAsync(this.User);
+        if (user is not null)
+        {
+            await this.signInManager.RefreshSignInAsync(user);
         }
 
         this.TempData["Success"] = "Профилът е обновен.";
