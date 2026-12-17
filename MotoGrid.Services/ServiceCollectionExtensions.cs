@@ -1,5 +1,6 @@
 using Microsoft.Extensions.DependencyInjection;
 using MotoGrid.Services.Follows;
+using MotoGrid.Services.Listings;
 using MotoGrid.Services.Motorcycles;
 using MotoGrid.Services.Posts;
 using MotoGrid.Services.Storage;
@@ -25,6 +26,7 @@ public static class ServiceCollectionExtensions
         services.AddScoped<IUserService, UserService>();
         services.AddScoped<IPostService, PostService>();
         services.AddScoped<IFollowService, FollowService>();
+        services.AddScoped<IListingService, ListingService>();
 
         return services;
     }
